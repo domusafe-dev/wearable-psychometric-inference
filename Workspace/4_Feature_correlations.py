@@ -154,11 +154,12 @@ def plot(results, out_dir):
                              label="Values obtained by permuting the scores\n{:,} times (tick: 95th percentile;\n"
                                    "markers beyond it are above chance)".format(N_PERMUTATIONS))]
     legends = [fig.legend(handles=fill_handles, loc="upper left", bbox_to_anchor=(0.02, 0.16), frameon=False,
-                          fontsize=13, title="Marker fill", title_fontsize=13, alignment="left"),
+                          fontsize=13, title="Marker fill", title_fontsize=13),
                fig.legend(handles=chance_handles, loc="upper left", bbox_to_anchor=(0.6, 0.16), frameon=False,
-                          fontsize=13, title="Chance level", title_fontsize=13, alignment="left")]
+                          fontsize=13, title="Chance level", title_fontsize=13)]
     for legend in legends:
         legend.get_title().set_fontweight("bold")
+        legend._legend_box.align = "left"      # left-aligned title (works with all matplotlib versions)
     fig.tight_layout(rect=(0, 0.21, 0.99, 1), w_pad=3.5)
     for ext in ["png", "pdf"]:
         fig.savefig(os.path.join(out_dir, "feature_correlations." + ext), dpi=600 if ext == "png" else None,
