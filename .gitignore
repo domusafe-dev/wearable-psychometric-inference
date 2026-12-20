@@ -1,0 +1,14 @@
+# MMASH dataset (download it from PhysioNet, see README)
+Workspace/DataPaper
+
+# Script outputs
+Workspace/Outputs
+Workspace/Datasets
+Workspace/Results
+
+# Python cache
+**/__pycache__
+
+# Virtual environment
+.venv
+
