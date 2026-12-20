@@ -53,7 +53,7 @@ Run the following scripts in order. Every other script in the `Workspace` folder
 |---|---|---|---|
 | 1 | `1_Preprocess_all.py` | Preprocesses the actigraphy and RR data (artefact removal, interpolation) | `*-processed.csv` files in each user folder of `DataPaper` |
 | 2 | `2_Create_datasets.py` | Extracts the 278 features (28 computed on the whole recording and 250 on 25 one-hour windows) and creates one training set per questionnaire | `Datasets/<questionnaire>/` |
-| 3 | `3_Test_models.py` | Runs the leave-one-subject-out evaluation; choose option **12** (two-stage nested cross-validation) | `Results/train_set_v6_clean/<method and parameters>/` |
+| 3 | `3_Test_models.py` | Runs the leave-one-subject-out evaluation; choose option **12** (two-stage nested cross-validation) to reproduce the experiments of the submitted paper  | `Results/train_set_v6_clean/<method and parameters>/` |
 | 4 | `deviation_metrics.py` | Computes the MAE on all users and on the users whose score deviates by at least 1 SD from the sample mean, for the model and for the mean and median baselines | `deviation_metrics.csv` in each results folder |
 | 5 | `4_Feature_correlations.py` | Analysis of the associations between features and scores, with a permutation test | `Results/train_set_v6_clean/FeatureCorrelations_pearson_all-features_perm2000_thr0.44/` |
 
